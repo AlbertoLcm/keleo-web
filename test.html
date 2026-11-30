@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Restaurantes | Keleo App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            keleo: {
+              50: '#f5f3ff',
+              100: '#ede9fe',
+              200: '#ddd6fe',
+              500: '#8b5cf6',
+              600: '#7c3aed',
+              700: '#6d28d9',
+              900: '#4c1d95',
+            },
+            dark: {
+              bg: '#0f172a',
+              card: '#1e293b',
+              border: '#334155',
+              text: '#f8fafc'
+            }
+          },
+          animation: {
+            'wave': 'wave 2.5s infinite',
+          },
+          keyframes: {
+            wave: {
+              '0%': { transform: 'rotate(0.0deg)' },
+              '10%': { transform: 'rotate(14.0deg)' },
+              '20%': { transform: 'rotate(-8.0deg)' },
+              '30%': { transform: 'rotate(14.0deg)' },
+              '40%': { transform: 'rotate(-4.0deg)' },
+              '50%': { transform: 'rotate(10.0deg)' },
+              '60%': { transform: 'rotate(0.0deg)' },
+              '100%': { transform: 'rotate(0.0deg)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    .dark .glass-panel {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .role-badge {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 800;
+    }
+
+    .animate-wave {
+      animation-name: wave;
+      display: inline-block;
+    }
+  </style>
+</head>
+
+<body
+  class="font-sans text-gray-700 bg-gray-50 dark:bg-dark-bg dark:text-gray-300 min-h-screen relative overflow-x-hidden">
+
+  <!-- BACKGROUND ATMOSPHERE -->
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <div
+      class="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] bg-keleo-200/40 dark:bg-keleo-900/20 rounded-full blur-[120px]">
+    </div>
+    <div
+      class="absolute -bottom-[20%] left-[20%] w-[60%] h-[60%] bg-purple-100/40 dark:bg-purple-900/10 rounded-full blur-[120px]">
+    </div>
+  </div>
+
+  <!-- NAV BAR -->
+  <nav class="sticky top-0 z-50 glass-panel border-b border-gray-200/50 dark:border-dark-border/50">
+    <div class="container mx-auto px-6 h-20 flex justify-between items-center">
+      <a href="#" class="flex items-center gap-2 group">
+        <div
+          class="w-10 h-10 bg-keleo-600 rounded-xl flex items-center justify-center text-white text-lg shadow-lg shadow-keleo-500/30">
+          <i class="fas fa-utensils"></i>
+        </div>
+        <span class="text-xl font-bold text-gray-800 dark:text-white tracking-tight">Keleo<span
+            class="text-keleo-600">App</span></span>
+      </a>
+
+      <div class="flex items-center gap-4">
+        <button id="theme-toggle"
+          class="w-10 h-10 rounded-full bg-white/50 dark:bg-gray-800/50 hover:bg-white dark:hover:bg-gray-700 text-gray-500 dark:text-yellow-400 transition flex items-center justify-center border border-gray-100 dark:border-gray-700">
+          <i id="theme-icon" class="fas fa-moon"></i>
+        </button>
+        <div class="flex items-center gap-3 pl-4 border-l border-gray-200 dark:border-gray-700">
+          <div class="text-right hidden sm:block">
+            <p class="text-sm font-bold text-gray-900 dark:text-white">Luis Cruz</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Perfil Multirole</p>
+          </div>
+          <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-keleo-500 to-blue-500 p-[2px] cursor-pointer">
+            <div
+              class="w-full h-full rounded-full bg-white dark:bg-gray-800 flex items-center justify-center overflow-hidden">
+              <span class="font-bold text-keleo-600 dark:text-keleo-400">LC</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="relative z-10 container mx-auto px-6 py-10">
+
+    <!-- HEADER ADAPTATIVO -->
+    <div class="flex flex-col md:flex-row justify-between items-end gap-6 mb-12">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2">
+          ¡Hola de nuevo! <span class="animate-wave">👋</span>
+        </h1>
+        <p class="text-gray-500 dark:text-gray-400 text-lg">Selecciona un espacio de trabajo para comenzar.</p>
+      </div>
+      <div class="flex gap-3">
+        <button
+          class="flex items-center gap-2 px-6 py-3 bg-white dark:bg-gray-800 text-gray-700 dark:text-white font-bold rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 hover:bg-gray-50 transition">
+          <i class="fas fa-envelope"></i>
+          <span class="hidden sm:inline">Invitaciones</span>
+        </button>
+        <button
+          class="flex items-center gap-2 px-6 py-3 bg-keleo-600 text-white font-bold rounded-xl shadow-lg shadow-keleo-500/30 hover:bg-keleo-700 transition transform hover:-translate-y-0.5">
+          <i class="fas fa-plus"></i>
+          <span>Crear Negocio</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- GLOBAL STATS (Reincorporado) -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+      <!-- Stat 1: Ventas Totales (Solo suma negocios donde es OWNER/ADMIN) -->
+      <div class="glass-panel p-6 rounded-2xl shadow-sm hover:shadow-md transition group border-l-4 border-l-keleo-500">
+        <div class="flex justify-between items-start mb-4">
+          <div
+            class="w-12 h-12 rounded-xl bg-keleo-50 dark:bg-keleo-900/20 text-keleo-600 flex items-center justify-center text-xl group-hover:scale-110 transition">
+            <i class="fas fa-coins"></i>
+          </div>
+          <span
+            class="text-xs font-bold text-green-500 bg-green-100 dark:bg-green-900/30 px-2 py-1 rounded-lg flex items-center gap-1">
+            <i class="fas fa-arrow-up"></i> 12%
+          </span>
+        </div>
+        <p class="text-xs text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider mb-1">Ventas Consolidadas
+        </p>
+        <h3 class="text-3xl font-bold text-gray-900 dark:text-white">$24,350</h3>
+      </div>
+
+      <!-- Stat 2: Pedidos Activos (Suma global de todos sus roles) -->
+      <div
+        class="glass-panel p-6 rounded-2xl shadow-sm hover:shadow-md transition group border-l-4 border-l-orange-500">
+        <div class="flex justify-between items-start mb-4">
+          <div
+            class="w-12 h-12 rounded-xl bg-orange-50 dark:bg-orange-900/20 text-orange-500 flex items-center justify-center text-xl group-hover:scale-110 transition">
+            <i class="fas fa-receipt"></i>
+          </div>
+          <span class="flex items-center gap-1 text-[10px] font-bold text-orange-600 animate-pulse">
+            <span class="w-2 h-2 rounded-full bg-orange-500"></span> EN VIVO
+          </span>
+        </div>
+        <p class="text-xs text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider mb-1">Órdenes Activas</p>
+        <h3 class="text-3xl font-bold text-gray-900 dark:text-white">18</h3>
+      </div>
+
+      <!-- Stat 3: Staff/Mesas (Contextual) -->
+      <div class="glass-panel p-6 rounded-2xl shadow-sm hover:shadow-md transition group border-l-4 border-l-blue-500">
+        <div class="flex justify-between items-start mb-4">
+          <div
+            class="w-12 h-12 rounded-xl bg-blue-50 dark:bg-blue-900/20 text-blue-500 flex items-center justify-center text-xl group-hover:scale-110 transition">
+            <i class="fas fa-users"></i>
+          </div>
+        </div>
+        <p class="text-xs text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider mb-1">Equipo en Turno</p>
+        <h3 class="text-3xl font-bold text-gray-900 dark:text-white">14 <span
+            class="text-sm font-normal text-gray-400">/ 20</span></h3>
+      </div>
+    </div>
+
+    <!-- SECCIÓN 1: MIS NEGOCIOS (Propiedad) -->
+    <section class="mb-12">
+      <div class="flex items-center gap-3 mb-6">
+        <h2 class="text-xl font-bold text-gray-800 dark:text-white">Mis Restaurantes</h2>
+        <span
+          class="bg-keleo-100 dark:bg-keleo-900/40 text-keleo-600 dark:text-keleo-400 text-xs px-2 py-0.5 rounded-full font-bold">PROPIETARIO</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Tarjeta Dueño -->
+        <div
+          class="bg-white dark:bg-dark-card rounded-2xl p-6 shadow-sm border border-keleo-100 dark:border-keleo-900/20 group relative overflow-hidden transition hover:shadow-xl hover:shadow-keleo-500/5">
+          <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-keleo-500 to-blue-500"></div>
+
+          <div class="flex justify-between items-start mb-6">
+            <div class="flex gap-4">
+              <div
+                class="w-14 h-14 rounded-2xl bg-keleo-50 dark:bg-keleo-900/20 flex items-center justify-center text-2xl shadow-inner">
+                ☕️</div>
+              <div>
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white group-hover:text-keleo-600 transition">
+                  Cafetería Central</h3>
+                <p class="text-xs text-gray-500">Dueño principal</p>
+              </div>
+            </div>
+            <span
+              class="role-badge px-2 py-1 bg-keleo-100 text-keleo-700 dark:bg-keleo-900/50 dark:text-keleo-300 rounded-md">OWNER</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="bg-gray-50 dark:bg-gray-800/40 p-3 rounded-xl">
+              <p class="text-[10px] text-gray-400 uppercase font-bold mb-1">Ventas Hoy</p>
+              <p class="font-bold text-gray-800 dark:text-white">$12,450</p>
+            </div>
+            <div class="bg-gray-50 dark:bg-gray-800/40 p-3 rounded-xl">
+              <p class="text-[10px] text-gray-400 uppercase font-bold mb-1">Staff</p>
+              <p class="font-bold text-gray-800 dark:text-white">8 activos</p>
+            </div>
+          </div>
+
+          <a href="#"
+            class="w-full flex items-center justify-center gap-2 py-3 bg-gray-900 dark:bg-keleo-600 text-white rounded-xl font-bold text-sm hover:opacity-90 transition transform active:scale-95">
+            Gestionar Negocio <i class="fas fa-chevron-right text-[10px]"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 2: COLABORACIONES (Empleado) -->
+    <section>
+      <div class="flex items-center gap-3 mb-6">
+        <h2 class="text-xl font-bold text-gray-800 dark:text-white">Colaboraciones</h2>
+        <span
+          class="bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 text-xs px-2 py-0.5 rounded-full font-bold">STAFF</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Tarjeta Mesero -->
+        <div
+          class="bg-white dark:bg-dark-card rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-dark-border group relative transition hover:shadow-lg">
+          <div class="flex justify-between items-start mb-6">
+            <div class="flex gap-4">
+              <div
+                class="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-2xl">
+                🍔</div>
+              <div>
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white">Burger House</h3>
+                <p class="text-xs text-gray-500">Sucursal Norte</p>
+              </div>
+            </div>
+            <span
+              class="role-badge px-2 py-1 bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300 rounded-md">WAITER</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="bg-gray-50 dark:bg-gray-800/40 p-3 rounded-xl">
+              <p class="text-[10px] text-gray-400 uppercase font-bold mb-1">Mis Órdenes</p>
+              <p class="font-bold text-gray-800 dark:text-white">12 hoy</p>
+            </div>
+            <div class="bg-gray-50 dark:bg-gray-800/40 p-3 rounded-xl">
+              <p class="text-[10px] text-gray-400 uppercase font-bold mb-1">Estado</p>
+              <p class="font-bold text-green-500">En Turno</p>
+            </div>
+          </div>
+
+          <a href="#"
+            class="w-full flex items-center justify-center gap-2 py-3 border-2 border-keleo-600 text-keleo-600 dark:text-keleo-400 rounded-xl font-bold text-sm hover:bg-keleo-600 hover:text-white transition transform active:scale-95">
+            Ir a Toma de Pedidos <i class="fas fa-hand-pointer text-[10px]"></i>
+          </a>
+        </div>
+
+        <!-- Tarjeta Administrador -->
+        <div
+          class="bg-white dark:bg-dark-card rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-dark-border group relative transition hover:shadow-lg">
+          <div class="flex justify-between items-start mb-6">
+            <div class="flex gap-4">
+              <div
+                class="w-14 h-14 rounded-2xl bg-orange-50 dark:bg-orange-900/20 flex items-center justify-center text-2xl">
+                🌮</div>
+              <div>
+                <h3 class="text-lg font-bold text-gray-900 dark:text-white">Tacos El Güero</h3>
+                <p class="text-xs text-gray-500">Coyoacán</p>
+              </div>
+            </div>
+            <span
+              class="role-badge px-2 py-1 bg-orange-100 text-orange-700 dark:bg-orange-900/50 dark:text-orange-300 rounded-md">MANAGER</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 mb-6">
+            <div class="bg-gray-50 dark:bg-gray-800/40 p-3 rounded-xl">
+              <p class="text-[10px] text-gray-400 uppercase font-bold mb-1">Ventas Local</p>
+              <p class="font-bold text-gray-800 dark:text-white">$8,200</p>
+            </div>
+            <div class="bg-gray-50 dark:bg-gray-800/40 p-3 rounded-xl">
+              <p class="text-[10px] text-gray-400 uppercase font-bold mb-1">Mesas Libres</p>
+              <p class="font-bold text-gray-800 dark:text-white">4 / 15</p>
+            </div>
+          </div>
+
+          <a href="#"
+            class="w-full flex items-center justify-center gap-2 py-3 bg-orange-500 text-white rounded-xl font-bold text-sm hover:opacity-90 transition transform active:scale-95">
+            Panel Administrativo <i class="fas fa-chart-line text-[10px]"></i>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER INFO -->
+    <div
+      class="mt-16 pt-8 border-t border-gray-200 dark:border-gray-800 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+      <p>© 2024 Keleo App - Gestión Gastronómica Inteligente</p>
+      <div class="flex gap-6">
+        <a href="#" class="hover:text-keleo-600 transition">Ayuda</a>
+        <a href="#" class="hover:text-keleo-600 transition">Privacidad</a>
+        <a href="#" class="hover:text-keleo-600 transition">Cerrar Sesión</a>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Dark Mode Script -->
+  <script>
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    const themeIcon = document.getElementById('theme-icon');
+    const htmlElement = document.documentElement;
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        htmlElement.classList.add('dark');
+        themeIcon.className = 'fas fa-sun';
+      } else {
+        htmlElement.classList.remove('dark');
+        themeIcon.className = 'fas fa-moon';
+      }
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = !htmlElement.classList.contains('dark');
+      applyTheme(isDark);
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    });
+
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      applyTheme(true);
+    }
+  </script>
+</body>
+
+</html>
